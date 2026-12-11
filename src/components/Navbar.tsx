@@ -1,0 +1,237 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
+import { buildGeneralOrderUrl } from "@/lib/whatsapp";
+import { useCart } from "@/context/CartContext";
+import { ThemeToggle } from "./ThemeToggle";
+
+const NAV_LINKS = [
+  { href: "/", label: "Beranda" },
+  { href: "/menu", label: "Menu" },
+  { href: "/detail-paket", label: "Paket & Catering" },
+  { href: "/kontak", label: "Kontak" },
+];
+
+export function Navbar() {
+  const pathname = usePathname();
+  const { totalItems, cartPulseKey, openCart } = useCart();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const [isHidden, setIsHidden] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const lastScrollY = useRef(0);
+
+  // Clear pending navigation indicator once route changes
+  useEffect(() => {
+    setPendingHref(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    let ticking = false;
+
+    const handleScroll = () => {
+      if (ticking) return;
+      ticking = true;
+
+      window.requestAnimationFrame(() => {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY.current;
+
+        setIsScrolled(currentY > 12);
+
+        if (mobileOpen || currentY < 50) {
+          setIsHidden(false);
+        } else if (delta > 6 && currentY > 90) {
+          setIsHidden(true);
+        } else if (delta < -6) {
+          setIsHidden(false);
+        }
+
+        lastScrollY.current = currentY;
+        ticking = false;
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [mobileOpen]);
+
+  return (
+    <header
+      style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
+      className={`sticky top-0 z-40 border-b border-[#D4A83A]/35 bg-[#FFF8F0]/95 backdrop-blur-md transition-all duration-300 ${
+        isHidden ? "-translate-y-full" : "translate-y-0"
+      } ${isScrolled ? "shadow-warm" : ""}`}
+    >
+      {/* Instant Navigation Loading Shimmer Bar */}
+      {pendingHref && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] overflow-hidden bg-[#D4A83A]/20"
+        >
+          <div className="animate-nav-shimmer h-full w-1/3 rounded-full bg-gradient-to-r from-[#D4A83A] via-[#1F5C3F] to-[#D4A83A]" />
+        </div>
+      )}
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        {/* Brand Logo */}
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 text-[#1F5C3F] transition-opacity hover:opacity-90"
+        >
+          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A]/70 bg-[#FFF8F0] p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="/images/logo-arka-icon.png"
+              alt="Logo Warung Masakan Betawi ARKA"
+              className="h-full w-full rounded-full object-contain"
+            />
+          </span>
+          <div className="leading-tight">
+            <span className="block font-[var(--font-bricolage)] text-base font-extrabold tracking-tight text-[#1F5C3F] sm:text-lg">
+              Warung Masakan Betawi <span className="text-[#4A2A1A]">ARKA</span>
+            </span>
+          </div>
+        </Link>
+
+        {/* Center Navigation (Desktop) dengan Underline Hover */}
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigasi Utama">
+          {NAV_LINKS.map((link) => {
+            const isActive =
+              pendingHref !== null
+                ? pendingHref === link.href
+                : link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => {
+                  if (link.href !== pathname) setPendingHref(link.href);
+                }}
+                data-active={isActive ? "true" : "false"}
+                className={`hover-underline py-1 text-sm font-semibold transition-colors duration-150 ${
+                  isActive
+                    ? "text-[#1F5C3F]"
+                    : "text-[#4A2A1A]/80 hover:text-[#1F5C3F]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right CTA + Theme + Cart (Desktop) */}
+        <div className="hidden items-center gap-2.5 md:flex">
+          <ThemeToggle />
+
+          <button
+            key={`desktop-cart-${cartPulseKey}`}
+            type="button"
+            onClick={openCart}
+            aria-label="Buka keranjang pesanan"
+            className={`relative inline-flex items-center justify-center rounded-xl border border-[#D4A83A]/70 bg-[#FFF3D8] p-2.5 text-[#1F5C3F] shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D4A83A] hover:bg-[#F6E9CC] ${
+              cartPulseKey > 0 ? "animate-cart-pop" : ""
+            }`}
+          >
+            <ShoppingBag className="h-4.5 w-4.5" />
+            {totalItems > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C8321E] px-1 text-[10px] font-extrabold text-white shadow-xs">
+                {totalItems}
+              </span>
+            )}
+          </button>
+
+          <a
+            href={buildGeneralOrderUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1DB954] hover:shadow-md active:scale-[0.98]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>Pesan via WhatsApp</span>
+          </a>
+        </div>
+
+        {/* Mobile Theme + Cart + Menu Toggle */}
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+
+          <button
+            key={`mobile-cart-${cartPulseKey}`}
+            type="button"
+            onClick={openCart}
+            aria-label="Buka keranjang pesanan"
+            className={`relative inline-flex items-center justify-center rounded-xl border border-[#D4A83A]/60 bg-[#FFF3D8] p-2 text-[#1F5C3F] ${
+              cartPulseKey > 0 ? "animate-cart-pop" : ""
+            }`}
+          >
+            <ShoppingBag className="h-5 w-5" />
+            {totalItems > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#C8321E] px-1 text-[10px] font-extrabold text-white">
+                {totalItems}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center rounded-xl border border-[#D4A83A]/50 bg-[#FFF3D8] p-2 text-[#4A2A1A] transition-colors hover:bg-[#F6E9CC]"
+            aria-label="Buka menu navigasi"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Drawer */}
+      <div
+        className={`grid transition-all duration-300 ease-out md:hidden ${
+          mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="border-t border-[#D4A83A]/30 bg-[#FFF8F0] px-4 pb-5 pt-3">
+            <nav className="flex flex-col gap-1.5" aria-label="Navigasi Mobile">
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                      isActive
+                        ? "bg-[#1F5C3F] text-white"
+                        : "text-[#4A2A1A] hover:bg-[#FFF3D8]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+              <a
+                href={buildGeneralOrderUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1DB954]"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Pesan via WhatsApp</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
