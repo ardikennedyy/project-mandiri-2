@@ -7,6 +7,7 @@ import { Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { buildGeneralOrderUrl } from "@/lib/whatsapp";
 import { useCart } from "@/context/CartContext";
 import { ThemeToggle } from "./ThemeToggle";
+import { CreatorProfileModal } from "./CreatorProfileModal";
 
 const NAV_LINKS = [
   { href: "/", label: "Beranda" },
@@ -19,6 +20,7 @@ export function Navbar() {
   const pathname = usePathname();
   const { totalItems, cartPulseKey, openCart } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [creatorOpen, setCreatorOpen] = useState(false);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const [isHidden, setIsHidden] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -60,6 +62,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
+    <>
     <header
       style={{ transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)" }}
       className={`sticky top-0 z-40 border-b border-[#D4A83A]/35 bg-[#FFF8F0]/95 backdrop-blur-md transition-all duration-300 ${
@@ -155,9 +158,24 @@ export function Navbar() {
             <MessageCircle className="h-4 w-4" />
             <span>Pesan via WhatsApp</span>
           </a>
+
+          {/* Tombol Profil Pembuat dengan Foto Ardi Terlihat */}
+          <button
+            type="button"
+            onClick={() => setCreatorOpen(true)}
+            title="Profil Pembuat Website (Ardi)"
+            aria-label="Buka profil pembuat website"
+            className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-[#D4A83A] bg-[#FFF3D8] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F5C3F] hover:shadow-md"
+          >
+            <img
+              src="/images/creator-ardi-avatar.jpg"
+              alt="Profil Pembuat — Ardi"
+              className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-110"
+            />
+          </button>
         </div>
 
-        {/* Mobile Theme + Cart + Menu Toggle */}
+        {/* Mobile Theme + Cart + Creator + Menu Toggle */}
         <div className="flex items-center gap-2 md:hidden">
           <ThemeToggle />
 
@@ -176,6 +194,20 @@ export function Navbar() {
                 {totalItems}
               </span>
             )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCreatorOpen(true)}
+            title="Profil Pembuat Website (Ardi)"
+            aria-label="Buka profil pembuat website"
+            className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-[#D4A83A] bg-[#FFF3D8] shadow-xs"
+          >
+            <img
+              src="/images/creator-ardi-avatar.jpg"
+              alt="Profil Pembuat — Ardi"
+              className="h-full w-full object-cover object-top"
+            />
           </button>
 
           <button
@@ -235,5 +267,10 @@ export function Navbar() {
         </div>
       </div>
     </header>
+    <CreatorProfileModal
+      isOpen={creatorOpen}
+      onClose={() => setCreatorOpen(false)}
+    />
+    </>
   );
 }
