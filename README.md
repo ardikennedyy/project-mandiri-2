@@ -103,4 +103,4 @@ Buka [http://localhost:3000](http://localhost:3000) di browser Anda. Untuk masuk
 - **Pemilik:** Moch Sapari
 - **Alamat:** Jl. Raya Cakung Barat No. 18, Kec. Cakung, Jakarta Timur 13910
 - **Jam Buka:** Setiap hari, 10.00 – 17.00 WIB
-- **WhatsApp:** `0858-1065-1514 (Mpok Tati)` · `0897-9730-665 (Arie)`
+- **WhatsApp:** `0897-9730-665 (Arie — Utama)` · `0858-1065-1514 (Mpok Tati — Cadangan)`

@@ -51,7 +51,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <a
                 href={buildWhatsAppUrl(
-                  "Halo Mpok Tati, saya ingin memesan dari Warung Masakan Betawi ARKA.",
+                  "Halo Bang Arie, saya ingin memesan dari Warung Masakan Betawi ARKA.",
                   WA_PRIMARY_NUMBER
                 )}
                 target="_blank"
@@ -63,7 +63,7 @@ export function Footer() {
               </a>
               <a
                 href={buildWhatsAppUrl(
-                  "Halo Warung Betawi ARKA, saya ingin tanya menu dan pesanan.",
+                  "Halo Mpok Tati, saya ingin tanya menu dan pesanan di Warung Betawi ARKA.",
                   WA_SECONDARY_NUMBER
                 )}
                 target="_blank"

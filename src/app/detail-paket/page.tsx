@@ -66,7 +66,7 @@ export default function DetailPaketPage() {
 
   const handleOrderWhatsApp = () => {
     const lines = [
-      "Halo Mpok Tati, saya ingin memesan dari *Warung Masakan Betawi ARKA*:",
+      "Halo Bang Arie, saya ingin memesan dari *Warung Masakan Betawi ARKA*:",
       "",
       "• *Paket:* Paket Nasi Box Betawi Komplit",
       `• *Lauk Utama:* ${selectedLauk.label}`,
@@ -411,7 +411,7 @@ export default function DetailPaketPage() {
                     </span>
                     <a
                       href={buildWhatsAppUrl(
-                        `Halo Mpok Tati, saya ingin memesan *${item.name}* (${formatRupiah(item.price)}) dari Warung Masakan Betawi ARKA.`
+                        `Halo Bang Arie, saya ingin memesan *${item.name}* (${formatRupiah(item.price)}) dari Warung Masakan Betawi ARKA.`
                       )}
                       target="_blank"
                       rel="noopener noreferrer"

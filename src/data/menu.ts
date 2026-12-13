@@ -217,7 +217,7 @@ export const ORDER_STEPS = [
     step: 2,
     title: "Hubungi WhatsApp",
     description:
-      "Klik tombol pesan untuk langsung terhubung ke WhatsApp Mpok Tati.",
+      "Klik tombol pesan untuk langsung terhubung ke WhatsApp Warung ARKA (Arie).",
   },
   {
     step: 3,
@@ -340,7 +340,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "faq-5",
     question: "Apakah bisa custom menu atau tingkat kepedasan untuk pesanan acara?",
     answer:
-      "Tentu saja bisa! Anda dapat memilih kombinasi lauk, memisahkan sambal, mengurangi level pedas untuk anak-anak, atau menyesuaikan isi paket dengan anggaran acara Anda. Langsung diskusi dengan Mpok Tati lewat WhatsApp ya.",
+      "Tentu saja bisa! Anda dapat memilih kombinasi lauk, memisahkan sambal, mengurangi level pedas untuk anak-anak, atau menyesuaikan isi paket dengan anggaran acara Anda. Langsung diskusi lewat WhatsApp ya.",
   },
 ];
 

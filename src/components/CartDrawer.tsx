@@ -56,7 +56,7 @@ export function CartDrawer() {
     );
 
     const message = [
-      "Halo Mpok Tati, saya ingin memesan dari *Warung Masakan Betawi ARKA*:",
+      "Halo Bang Arie, saya ingin memesan dari *Warung Masakan Betawi ARKA*:",
       "",
       ...itemLines,
       "",
@@ -64,7 +64,7 @@ export function CartDrawer() {
       ...(customerName.trim() ? [`• *Nama Pemesan:* ${customerName.trim()}`] : []),
       ...(notes.trim() ? [`• *Catatan:* ${notes.trim()}`] : []),
       "",
-      "Mohon konfirmasi ketersediaan dan estimasi pengantarannya ya Mpok. Terima kasih!",
+      "Mohon konfirmasi ketersediaan dan estimasi pengantarannya ya. Terima kasih!",
     ].join("\n");
 
     const url = buildWhatsAppUrl(message);
@@ -182,7 +182,7 @@ export function CartDrawer() {
               </p>
               <p className="mt-1.5 max-w-xs text-sm text-[#6E4A36]">
                 Pilih menu masakan Betawi favoritmu terlebih dahulu, lalu kirim
-                semuanya sekaligus ke WhatsApp Mpok Tati.
+                semuanya sekaligus ke WhatsApp Warung ARKA.
               </p>
             </div>
           ) : (

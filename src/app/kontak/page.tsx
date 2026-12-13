@@ -37,14 +37,14 @@ export default function KontakPage() {
       : "Belum ditentukan";
 
     const message = [
-      "Halo Mpok Tati, saya ingin mengirim pesanan / tanya catering ke *Warung Masakan Betawi ARKA*:",
+      "Halo Bang Arie, saya ingin mengirim pesanan / tanya catering ke *Warung Masakan Betawi ARKA*:",
       "",
       `• *Nama:* ${nama.trim() || "-"}`,
       `• *Tanggal Acara:* ${formattedDate}`,
       `• *Jumlah Porsi:* ${jumlahPorsi.trim() ? `${jumlahPorsi.trim()} porsi` : "-"}`,
       `• *Catatan:* ${catatan.trim() || "-"}`,
       "",
-      "Mohon informasinya ya Mpok. Terima kasih!",
+      "Mohon informasinya ya. Terima kasih!",
     ].join("\n");
 
     const url = buildWhatsAppUrl(message, WA_PRIMARY_NUMBER);
@@ -132,7 +132,7 @@ export default function KontakPage() {
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <a
                 href={buildWhatsAppUrl(
-                  "Halo Mpok Tati, saya ingin memesan dari Warung Masakan Betawi ARKA.",
+                  "Halo Bang Arie, saya ingin memesan dari Warung Masakan Betawi ARKA.",
                   WA_PRIMARY_NUMBER
                 )}
                 target="_blank"
@@ -144,7 +144,7 @@ export default function KontakPage() {
               </a>
               <a
                 href={buildWhatsAppUrl(
-                  "Halo Warung Masakan Betawi ARKA, saya ingin tanya menu & pesanan.",
+                  "Halo Mpok Tati, saya ingin tanya menu & pesanan di Warung Masakan Betawi ARKA.",
                   WA_SECONDARY_NUMBER
                 )}
                 target="_blank"
@@ -168,7 +168,7 @@ export default function KontakPage() {
           </h2>
           <p className="mt-2 text-sm text-[#6E4A36]">
             Isi detail di bawah ini, lalu klik tombol kirim untuk meneruskan
-            pesanan Anda langsung ke WhatsApp Mpok Tati.
+            pesanan Anda langsung ke WhatsApp pemesanan Warung ARKA (Arie).
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
