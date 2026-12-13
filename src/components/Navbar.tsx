@@ -99,7 +99,7 @@ export function Navbar() {
         </Link>
 
         {/* Center Navigation (Desktop) dengan Underline Hover */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigasi Utama">
+        <nav className="hidden items-center gap-5 lg:flex lg:gap-7" aria-label="Navigasi Utama">
           {NAV_LINKS.map((link) => {
             const isActive =
               pendingHref !== null
@@ -128,8 +128,8 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right CTA + Theme + Cart (Desktop) */}
-        <div className="hidden items-center gap-2.5 md:flex">
+        {/* Right CTA + Theme + Cart + Profil Pembuat (Desktop) */}
+        <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
 
           <button
@@ -153,30 +153,33 @@ export function Navbar() {
             href={buildGeneralOrderUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1DB954] hover:shadow-md active:scale-[0.98]"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#25D366] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1DB954] hover:shadow-md active:scale-[0.98] xl:px-4 xl:text-sm"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4 shrink-0" />
             <span>Pesan via WhatsApp</span>
           </a>
 
-          {/* Tombol Profil Pembuat dengan Foto Ardi Terlihat */}
+          {/* Tombol Profil Pembuat (Foto Ardi + Teks "Profil Pembuat") */}
           <button
             type="button"
             onClick={() => setCreatorOpen(true)}
-            title="Profil Pembuat Website (Ardi)"
+            title="Profil Pembuat Website — Mochamad Ardiansyah"
             aria-label="Buka profil pembuat website"
-            className="group relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-[#D4A83A] bg-[#FFF3D8] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F5C3F] hover:shadow-md"
+            className="group inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-[#D4A83A] bg-[#FFF3D8] py-1.5 pl-1.5 pr-3 text-xs font-bold text-[#4A2A1A] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F5C3F] hover:bg-[#F6E9CC] hover:text-[#1F5C3F] hover:shadow-sm"
           >
-            <img
-              src="/images/creator-ardi-avatar.jpg"
-              alt="Profil Pembuat — Ardi"
-              className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-110"
-            />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A] bg-[#FFF8F0]">
+              <img
+                src="/images/creator-ardi-avatar.jpg"
+                alt="Ardi"
+                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-110"
+              />
+            </span>
+            <span>Profil Pembuat</span>
           </button>
         </div>
 
-        {/* Mobile Theme + Cart + Creator + Menu Toggle */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Mobile/Tablet Theme + Cart + Profil Pembuat + Menu Toggle */}
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
 
           <button
@@ -201,13 +204,16 @@ export function Navbar() {
             onClick={() => setCreatorOpen(true)}
             title="Profil Pembuat Website (Ardi)"
             aria-label="Buka profil pembuat website"
-            className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-[#D4A83A] bg-[#FFF3D8] shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4A83A] bg-[#FFF3D8] py-1 pl-1 pr-2.5 text-[11px] font-bold text-[#4A2A1A] shadow-xs"
           >
-            <img
-              src="/images/creator-ardi-avatar.jpg"
-              alt="Profil Pembuat — Ardi"
-              className="h-full w-full object-cover object-top"
-            />
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A]">
+              <img
+                src="/images/creator-ardi-avatar.jpg"
+                alt="Ardi"
+                className="h-full w-full object-cover object-top"
+              />
+            </span>
+            <span className="hidden sm:inline">Profil Pembuat</span>
           </button>
 
           <button
@@ -224,7 +230,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       <div
-        className={`grid transition-all duration-300 ease-out md:hidden ${
+        className={`grid transition-all duration-300 ease-out lg:hidden ${
           mobileOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
