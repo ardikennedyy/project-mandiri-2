@@ -25,7 +25,14 @@ const nunito = Nunito({
   display: "swap",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.VERCEL_URL
+  ? `https://${process.env.VERCEL_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Warung Masakan Betawi ARKA | Gurih, Sedap, Bumbu Melimpah!",
   description:
     "Masakan rumahan khas Betawi otentik di Cakung Barat, Jakarta Timur. Sedia Oblok Nila, Sayur Bandeng Pucung, Sayur Asem, Nasi Box, dan Catering Acara. Buka setiap hari 10.00 - 17.00 WIB.",

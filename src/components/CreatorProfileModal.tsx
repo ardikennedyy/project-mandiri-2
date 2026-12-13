@@ -95,10 +95,16 @@ export function CreatorProfileModal({
                   />
                 </div>
                 <div className="mt-3 flex items-baseline justify-between px-1">
-                  <span className="font-[var(--font-bricolage)] text-base font-bold italic text-[#4A2A1A]">
+                  <span
+                    style={{ color: "#4A2A1A" }}
+                    className="font-[var(--font-bricolage)] text-base font-bold italic"
+                  >
                     Ardi — Founder
                   </span>
-                  <span className="font-mono text-xs font-semibold text-[#6E4A36]">
+                  <span
+                    style={{ color: "#6E4A36" }}
+                    className="font-mono text-xs font-semibold"
+                  >
                     #001
                   </span>
                 </div>

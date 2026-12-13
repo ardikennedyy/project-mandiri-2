@@ -211,7 +211,8 @@ html[data-theme="dark"] .bg-\[\#FFF8F0\]\/95 {
   background-color: #16110D !important;
 }
 
-html[data-theme="dark"] header.bg-\[\#FFF8F0\]\/95 {
+html[data-theme="dark"] header.bg-\[\#FFF8F0\]\/95,
+html[data-theme="dark"] nav.bg-\[\#FFF8F0\]\/95 {
   background-color: rgba(22, 17, 13, 0.94) !important;
 }
 
