@@ -385,6 +385,20 @@ export async function uploadMenuImage(
     return { ok: false, error: "Supabase belum dikonfigurasi." };
   }
 
+  if (!file.type.startsWith("image/")) {
+    return {
+      ok: false,
+      error: "File harus berupa gambar (JPG, PNG, atau WEBP).",
+    };
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    return {
+      ok: false,
+      error: "Ukuran foto maksimal 5 MB agar cepat dimuat pembeli.",
+    };
+  }
+
   const ext = file.name.split(".").pop()?.toLowerCase() || "jpg";
   const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 

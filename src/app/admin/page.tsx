@@ -293,6 +293,7 @@ export default function AdminPage() {
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
 
     setUploading(true);
@@ -447,6 +448,7 @@ export default function AdminPage() {
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setUploadingSlot(slot);
     const res = await uploadMenuImage(file);
@@ -489,6 +491,7 @@ export default function AdminPage() {
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setUploadingSlot(id);
     const res = await uploadMenuImage(file);
@@ -517,6 +520,7 @@ export default function AdminPage() {
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setUploadingSlot("new-gallery");
     const res = await uploadMenuImage(file);

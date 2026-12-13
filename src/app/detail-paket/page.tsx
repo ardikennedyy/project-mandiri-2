@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,8 +15,9 @@ import {
   Soup,
   Star,
 } from "lucide-react";
-import { MENU_ITEMS, PORTION_OPTIONS } from "@/data/menu";
+import { MENU_ITEMS, PORTION_OPTIONS, type MenuItem } from "@/data/menu";
 import { buildWhatsAppUrl, formatRupiah } from "@/lib/whatsapp";
+import { fetchMenus, fetchStoreSettings } from "@/lib/store";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { LiveSiteImage } from "@/components/LiveSiteImage";
 import { useCart } from "@/context/CartContext";
@@ -36,6 +37,30 @@ export default function DetailPaketPage() {
   const [selectedLaukId, setSelectedLaukId] = useState(MAIN_DISH_OPTIONS[0].id);
   const [quantity, setQuantity] = useState(1);
   const [notes, setNotes] = useState("");
+  const [paketImageUrl, setPaketImageUrl] = useState("/images/paket-nasi-box.jpg");
+  const [otherFavorites, setOtherFavorites] = useState<MenuItem[]>(() =>
+    MENU_ITEMS.filter((item) =>
+      ["oblok-nila", "semur-daging", "sayur-asem"].includes(item.id)
+    )
+  );
+
+  useEffect(() => {
+    let active = true;
+    fetchMenus().then(({ items, source }) => {
+      if (!active || source !== "supabase") return;
+      const favs = items.filter((item) => item.category !== "Paket");
+      const preferred = favs.filter((item) => item.isFavorite);
+      setOtherFavorites((preferred.length >= 3 ? preferred : favs).slice(0, 3));
+    });
+    fetchStoreSettings().then(({ settings, source }) => {
+      if (active && source === "supabase" && settings.siteImages?.paketImage) {
+        setPaketImageUrl(settings.siteImages.paketImage);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const selectedPortion =
     PORTION_OPTIONS.find((p) => p.id === selectedPortionId) ??
@@ -47,10 +72,6 @@ export default function DetailPaketPage() {
 
   const totalPrice = selectedPortion.price * quantity;
 
-  const otherFavorites = MENU_ITEMS.filter((item) =>
-    ["oblok-nila", "semur-daging", "sayur-asem"].includes(item.id)
-  );
-
   const handleAddToCart = () => {
     const customId = `paket-${selectedPortion.id}-${selectedLauk.id}`;
     const customName = `Paket Betawi (${selectedPortion.label} · ${selectedLauk.label})`;
@@ -59,7 +80,7 @@ export default function DetailPaketPage() {
         id: customId,
         name: customName,
         price: selectedPortion.price,
-        image: "/images/paket-nasi-box.jpg",
+        image: paketImageUrl,
       },
       quantity
     );

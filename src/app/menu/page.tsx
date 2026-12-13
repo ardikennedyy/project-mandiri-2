@@ -40,7 +40,8 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
 ];
 
 export default function MenuPage() {
-  const [menuList, setMenuList] = useState<MenuItem[]>(MENU_ITEMS);
+  const [menuList, setMenuList] = useState<MenuItem[]>([]);
+  const [loadingMenu, setLoadingMenu] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<MenuCategory>("Semua");
   const [nonSpicyOnly, setNonSpicyOnly] = useState(false);
@@ -52,8 +53,13 @@ export default function MenuPage() {
   useEffect(() => {
     let active = true;
     fetchMenus().then(({ items, source }) => {
-      if (!active || source !== "supabase" || items.length === 0) return;
-      setMenuList(items);
+      if (!active) return;
+      if (source === "supabase") {
+        setMenuList(items);
+      } else {
+        setMenuList(MENU_ITEMS);
+      }
+      setLoadingMenu(false);
     });
     return () => {
       active = false;
@@ -382,7 +388,16 @@ export default function MenuPage() {
 
       {/* Menu Grid */}
       <section className="no-print relative z-10 mt-8">
-        {filteredMenu.length > 0 ? (
+        {loadingMenu ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <div
+                key={i}
+                className="h-80 animate-pulse rounded-2xl border border-[#D4A83A]/40 bg-[#FFF3D8]/70"
+              />
+            ))}
+          </div>
+        ) : filteredMenu.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredMenu.map((item, idx) => (
               <ScrollReveal
