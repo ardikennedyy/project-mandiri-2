@@ -23,6 +23,7 @@ import { MenuCard } from "@/components/MenuCard";
 import { RumahBetawiSvg } from "@/components/RumahBetawiSvg";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ShareButton } from "@/components/ShareButton";
+import { LiveSiteImage } from "@/components/LiveSiteImage";
 import {
   WA_PRIMARY_DISPLAY,
   WA_SECONDARY_DISPLAY,
@@ -216,8 +217,9 @@ export default function MenuPage() {
 
             <div className="lg:col-span-5">
               <div className="mx-auto max-w-sm overflow-hidden rounded-b-2xl rounded-t-[96px] border-2 border-[#D4A83A] bg-[#F6E9CC] p-1.5 shadow-md">
-                <img
-                  src="/images/paket-nasi-box.jpg"
+                <LiveSiteImage
+                  slot="paketImage"
+                  fallbackSrc="/images/paket-nasi-box.jpg"
                   alt="Sajian lengkap menu masakan Betawi ARKA"
                   className="aspect-[4/3] w-full rounded-b-xl rounded-t-[88px] object-cover"
                 />

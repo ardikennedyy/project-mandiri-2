@@ -18,6 +18,7 @@ import {
 import { MENU_ITEMS, PORTION_OPTIONS } from "@/data/menu";
 import { buildWhatsAppUrl, formatRupiah } from "@/lib/whatsapp";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { LiveSiteImage } from "@/components/LiveSiteImage";
 import { useCart } from "@/context/CartContext";
 
 const MAIN_DISH_OPTIONS = [
@@ -113,8 +114,9 @@ export default function DetailPaketPage() {
         <div className="space-y-4 lg:col-span-6">
           <div className="overflow-hidden rounded-b-3xl rounded-t-[120px] border-2 border-[#D4A83A] bg-[#FFF3D8] p-2.5 shadow-warm-lg sm:rounded-t-[170px]">
             <div className="relative aspect-[4/3] overflow-hidden rounded-b-2xl rounded-t-[110px] sm:rounded-t-[160px]">
-              <img
-                src="/images/paket-nasi-box.jpg"
+              <LiveSiteImage
+                slot="paketImage"
+                fallbackSrc="/images/paket-nasi-box.jpg"
                 alt="Paket Nasi Box Betawi Komplit di atas daun pisang"
                 className="h-full w-full object-cover"
               />

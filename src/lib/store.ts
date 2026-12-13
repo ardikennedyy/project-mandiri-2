@@ -5,9 +5,24 @@ export interface ReviewItem extends Testimonial {
   createdAt?: string;
 }
 
+export interface SiteImages {
+  heroImage?: string;
+  storyImage?: string;
+  paketImage?: string;
+}
+
+export interface GalleryPhotoItem {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface StoreSettings {
   isHoliday: boolean;
   announcement: string;
+  siteImages?: SiteImages;
+  galleryItems?: GalleryPhotoItem[];
 }
 
 interface DbMenuRow {
@@ -268,7 +283,12 @@ export async function fetchStoreSettings(forceRefresh = false): Promise<{
     return settingsInFlight;
   }
 
-  const fallback: StoreSettings = { isHoliday: false, announcement: "" };
+  const fallback: StoreSettings = {
+    isHoliday: false,
+    announcement: "",
+    siteImages: {},
+    galleryItems: [],
+  };
   const supabase = getSupabaseClient();
   if (!supabase) {
     return { settings: fallback, source: "fallback" };
@@ -293,6 +313,13 @@ export async function fetchStoreSettings(forceRefresh = false): Promise<{
       settings: {
         isHoliday: Boolean(data.is_holiday),
         announcement: String(data.announcement ?? ""),
+        siteImages:
+          data.site_images && typeof data.site_images === "object"
+            ? (data.site_images as SiteImages)
+            : {},
+        galleryItems: Array.isArray(data.gallery_items)
+          ? (data.gallery_items as GalleryPhotoItem[])
+          : [],
       },
       source: "supabase" as const,
     };
@@ -320,6 +347,8 @@ export async function updateStoreSettings(
       id: "main",
       is_holiday: settings.isHoliday,
       announcement: settings.announcement.trim(),
+      site_images: settings.siteImages ?? {},
+      gallery_items: settings.galleryItems ?? [],
       updated_at: new Date().toISOString(),
     },
     { onConflict: "id" }

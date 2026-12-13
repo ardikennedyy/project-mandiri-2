@@ -30,13 +30,19 @@ create table if not exists public.reviews (
   created_at timestamptz not null default now()
 );
 
--- 2B. TABEL PENGATURAN WARUNG (MODE LIBUR & PENGUMUMAN)
+-- 2B. TABEL PENGATURAN WARUNG (MODE LIBUR, PENGUMUMAN, FOTO UTAMA & GALERI)
 create table if not exists public.store_settings (
   id text primary key,
   is_holiday boolean not null default false,
   announcement text not null default '',
+  site_images jsonb not null default '{}'::jsonb,
+  gallery_items jsonb not null default '[]'::jsonb,
   updated_at timestamptz not null default now()
 );
+
+alter table public.store_settings
+  add column if not exists site_images jsonb not null default '{}'::jsonb,
+  add column if not exists gallery_items jsonb not null default '[]'::jsonb;
 
 -- 3. BERIKAN HAK AKSES ROLE ANON & AUTHENTICATED + AKTIFKAN RLS
 grant usage on schema public to anon, authenticated;

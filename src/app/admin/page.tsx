@@ -12,6 +12,7 @@ import {
   Eye,
   EyeOff,
   Flame,
+  Image as ImageIcon,
   ImagePlus,
   Lock,
   LogOut,
@@ -20,6 +21,7 @@ import {
   Pencil,
   Plus,
   RefreshCw,
+  RotateCcw,
   Save,
   Search,
   Settings,
@@ -28,7 +30,7 @@ import {
   UtensilsCrossed,
   X,
 } from "lucide-react";
-import type { MenuItem } from "@/data/menu";
+import { GALLERY_ITEMS, type MenuItem } from "@/data/menu";
 import {
   deleteMenu,
   deleteReview,
@@ -41,7 +43,9 @@ import {
   updateStoreSettings,
   uploadMenuImage,
   upsertMenu,
+  type GalleryPhotoItem,
   type ReviewItem,
+  type SiteImages,
   type StoreSettings,
 } from "@/lib/store";
 import { formatRupiah } from "@/lib/whatsapp";
@@ -49,8 +53,34 @@ import { formatRupiah } from "@/lib/whatsapp";
 const SESSION_KEY = "warung-arka-admin-auth";
 const CATEGORIES: MenuItem["category"][] = ["Lauk", "Sayur", "Gorengan", "Paket"];
 
-type AdminTab = "menus" | "reviews" | "settings";
+type AdminTab = "menus" | "photos" | "reviews" | "settings";
 type AvailabilityFilter = "all" | "available" | "soldout";
+
+const SITE_IMAGE_SLOTS: {
+  key: keyof SiteImages;
+  title: string;
+  subtitle: string;
+  defaultSrc: string;
+}[] = [
+  {
+    key: "heroImage",
+    title: "Foto Hero Beranda",
+    subtitle: "Foto utama di dalam bingkai lengkung emas halaman Beranda",
+    defaultSrc: "/images/oblok-nila.jpg",
+  },
+  {
+    key: "storyImage",
+    title: "Foto Cerita Kami",
+    subtitle: "Foto dapur keluarga Mpok Tati di bagian Cerita Kami",
+    defaultSrc: "/images/dapur-mpok-tati.jpg",
+  },
+  {
+    key: "paketImage",
+    title: "Foto Paket & Header Menu",
+    subtitle: "Foto utama di halaman Detail Paket & banner Daftar Menu",
+    defaultSrc: "/images/paket-nasi-box.jpg",
+  },
+];
 
 interface MenuFormState {
   id: string;
@@ -100,9 +130,12 @@ export default function AdminPage() {
   const [storeSettings, setStoreSettings] = useState<StoreSettings>({
     isHoliday: false,
     announcement: "",
+    siteImages: {},
+    galleryItems: GALLERY_ITEMS,
   });
   const [settingsReady, setSettingsReady] = useState(true);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [uploadingSlot, setUploadingSlot] = useState<string | null>(null);
 
   const [dbReady, setDbReady] = useState(true);
   const [dbError, setDbError] = useState<string | null>(null);
@@ -147,7 +180,15 @@ export default function AdminPage() {
     ]);
     setMenus(menuRes.items);
     setReviews(reviewRes.items);
-    setStoreSettings(settingsRes.settings);
+    setStoreSettings({
+      ...settingsRes.settings,
+      siteImages: settingsRes.settings.siteImages ?? {},
+      galleryItems:
+        settingsRes.settings.galleryItems &&
+        settingsRes.settings.galleryItems.length > 0
+          ? settingsRes.settings.galleryItems
+          : GALLERY_ITEMS,
+    });
     setSettingsReady(settingsRes.source === "supabase");
 
     if (menuRes.source === "fallback" || reviewRes.source === "fallback") {
@@ -398,7 +439,138 @@ export default function AdminPage() {
       return;
     }
     setSettingsReady(true);
-    showNotice("Pengaturan warung berhasil disimpan!");
+    showNotice("Pengaturan & foto website berhasil disimpan!");
+  };
+
+  const handleUploadSiteImage = async (
+    slot: keyof SiteImages,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingSlot(slot);
+    const res = await uploadMenuImage(file);
+    setUploadingSlot(null);
+
+    if (!res.ok || !res.url) {
+      showNotice(`Gagal upload foto: ${res.error}`);
+      return;
+    }
+
+    const updated: StoreSettings = {
+      ...storeSettings,
+      siteImages: {
+        ...(storeSettings.siteImages ?? {}),
+        [slot]: res.url,
+      },
+    };
+    setStoreSettings(updated);
+    const saveRes = await updateStoreSettings(updated);
+    if (saveRes.ok) {
+      showNotice("Foto utama berhasil diganti & disimpan!");
+    } else {
+      showNotice(`Foto terunggah, klik Simpan Foto (${saveRes.error})`);
+    }
+  };
+
+  const handleResetSiteImage = async (slot: keyof SiteImages) => {
+    const nextImages = { ...(storeSettings.siteImages ?? {}) };
+    delete nextImages[slot];
+    const updated: StoreSettings = { ...storeSettings, siteImages: nextImages };
+    setStoreSettings(updated);
+    const saveRes = await updateStoreSettings(updated);
+    if (saveRes.ok) {
+      showNotice("Foto dikembalikan ke bawaan.");
+    }
+  };
+
+  const handleReplaceGalleryPhoto = async (
+    id: string,
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingSlot(id);
+    const res = await uploadMenuImage(file);
+    setUploadingSlot(null);
+
+    if (!res.ok || !res.url) {
+      showNotice(`Gagal upload foto galeri: ${res.error}`);
+      return;
+    }
+
+    const nextGallery = (storeSettings.galleryItems ?? GALLERY_ITEMS).map(
+      (item) => (item.id === id ? { ...item, src: res.url! } : item)
+    );
+    const updated: StoreSettings = {
+      ...storeSettings,
+      galleryItems: nextGallery,
+    };
+    setStoreSettings(updated);
+    const saveRes = await updateStoreSettings(updated);
+    if (saveRes.ok) {
+      showNotice("Foto galeri berhasil diperbarui!");
+    }
+  };
+
+  const handleAddGalleryPhoto = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingSlot("new-gallery");
+    const res = await uploadMenuImage(file);
+    setUploadingSlot(null);
+
+    if (!res.ok || !res.url) {
+      showNotice(`Gagal upload foto galeri: ${res.error}`);
+      return;
+    }
+
+    const newItem: GalleryPhotoItem = {
+      id: `g-${Date.now().toString(36)}`,
+      src: res.url,
+      alt: "Foto dapur & pesanan Warung Masakan Betawi ARKA",
+      caption: "Hidangan Warung ARKA",
+    };
+    const nextGallery = [
+      newItem,
+      ...(storeSettings.galleryItems ?? GALLERY_ITEMS),
+    ];
+    const updated: StoreSettings = {
+      ...storeSettings,
+      galleryItems: nextGallery,
+    };
+    setStoreSettings(updated);
+    const saveRes = await updateStoreSettings(updated);
+    if (saveRes.ok) {
+      showNotice("Foto baru berhasil ditambahkan ke Galeri!");
+    }
+  };
+
+  const handleUpdateGalleryCaption = (id: string, caption: string) => {
+    setStoreSettings((prev) => ({
+      ...prev,
+      galleryItems: (prev.galleryItems ?? GALLERY_ITEMS).map((item) =>
+        item.id === id ? { ...item, caption, alt: caption || item.alt } : item
+      ),
+    }));
+  };
+
+  const handleDeleteGalleryPhoto = async (id: string) => {
+    if (!window.confirm("Hapus foto ini dari Galeri?")) return;
+    const nextGallery = (storeSettings.galleryItems ?? GALLERY_ITEMS).filter(
+      (item) => item.id !== id
+    );
+    const updated: StoreSettings = {
+      ...storeSettings,
+      galleryItems: nextGallery,
+    };
+    setStoreSettings(updated);
+    const saveRes = await updateStoreSettings(updated);
+    if (saveRes.ok) {
+      showNotice("Foto dihapus dari Galeri.");
+    }
   };
 
   // ==================== LOGIN SCREEN ====================
@@ -621,6 +793,19 @@ export default function AdminPage() {
 
           <button
             type="button"
+            onClick={() => setActiveTab("photos")}
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
+              activeTab === "photos"
+                ? "bg-[#1F5C3F] text-white shadow-sm"
+                : "border border-[#D4A83A]/60 bg-[#FFF3D8] text-[#4A2A1A]"
+            }`}
+          >
+            <ImageIcon className="h-4 w-4" />
+            <span>Foto &amp; Galeri</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("reviews")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition-all sm:text-sm ${
               activeTab === "reviews"
@@ -821,7 +1006,182 @@ export default function AdminPage() {
         </div>
       )}
 
-      {/* TAB 2: KELOLA ULASAN */}
+      {/* TAB 2: KELOLA FOTO UTAMA & GALERI */}
+      {activeTab === "photos" && (
+        <div className="mt-5 space-y-8">
+          {/* Foto Utama Website */}
+          <div className="rounded-3xl border border-[#D4A83A] bg-[#FFF3D8] p-6 shadow-warm">
+            <h2 className="font-[var(--font-bricolage)] text-xl font-extrabold text-[#4A2A1A]">
+              Foto Utama Website
+            </h2>
+            <p className="mt-1 text-xs text-[#6E4A36] sm:text-sm">
+              Ganti foto Hero Beranda, foto Cerita Kami, dan foto Paket Nasi Box
+              langsung dari galeri HP/PC Anda.
+            </p>
+
+            <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {SITE_IMAGE_SLOTS.map((slot) => {
+                const currentSrc =
+                  storeSettings.siteImages?.[slot.key] || slot.defaultSrc;
+                const isCustom = Boolean(storeSettings.siteImages?.[slot.key]);
+                const isUploadingThis = uploadingSlot === slot.key;
+
+                return (
+                  <div
+                    key={slot.key}
+                    className="flex flex-col overflow-hidden rounded-2xl border border-[#D4A83A]/65 bg-[#FFF8F0] shadow-xs"
+                  >
+                    <div className="aspect-[4/3] w-full overflow-hidden bg-[#F6E9CC]">
+                      <img
+                        src={currentSrc}
+                        alt={slot.title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-4">
+                      <h3 className="font-[var(--font-bricolage)] text-sm font-extrabold text-[#4A2A1A]">
+                        {slot.title}
+                      </h3>
+                      <p className="mt-1 flex-1 text-xs text-[#6E4A36]">
+                        {slot.subtitle}
+                      </p>
+
+                      <div className="mt-3.5 flex items-center gap-2">
+                        <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#1F5C3F] px-3 py-2 text-xs font-bold text-white hover:bg-[#16442E]">
+                          <ImagePlus className="h-3.5 w-3.5" />
+                          <span>
+                            {isUploadingThis ? "Mengunggah..." : "Ganti Foto"}
+                          </span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={isUploadingThis}
+                            onChange={(e) => handleUploadSiteImage(slot.key, e)}
+                            className="hidden"
+                          />
+                        </label>
+
+                        {isCustom && (
+                          <button
+                            type="button"
+                            onClick={() => handleResetSiteImage(slot.key)}
+                            title="Kembalikan foto bawaan"
+                            className="inline-flex items-center justify-center rounded-xl border border-[#D4A83A] bg-[#FFF3D8] p-2 text-[#4A2A1A] hover:bg-[#F6E9CC]"
+                          >
+                            <RotateCcw className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Galeri Dapur & Pesanan */}
+          <div className="rounded-3xl border border-[#D4A83A] bg-[#FFF3D8] p-6 shadow-warm">
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+              <div>
+                <h2 className="font-[var(--font-bricolage)] text-xl font-extrabold text-[#4A2A1A]">
+                  Galeri Dapur &amp; Pesanan (
+                  {(storeSettings.galleryItems ?? GALLERY_ITEMS).length} Foto)
+                </h2>
+                <p className="mt-1 text-xs text-[#6E4A36] sm:text-sm">
+                  Tambah foto baru, ganti foto, atau ubah judul keterangan
+                  galeri di Beranda.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#1DB954]">
+                  <Plus className="h-4 w-4" />
+                  <span>
+                    {uploadingSlot === "new-gallery"
+                      ? "Mengunggah..."
+                      : "Tambah Foto Galeri"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={uploadingSlot === "new-gallery"}
+                    onChange={handleAddGalleryPhoto}
+                    className="hidden"
+                  />
+                </label>
+
+                <button
+                  type="button"
+                  onClick={handleSaveSettings}
+                  disabled={savingSettings}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1F5C3F] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#16442E] disabled:opacity-60"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  <span>
+                    {savingSettings ? "Menyimpan..." : "Simpan Keterangan"}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {(storeSettings.galleryItems ?? GALLERY_ITEMS).map((photo) => {
+                const isUploadingThis = uploadingSlot === photo.id;
+                return (
+                  <div
+                    key={photo.id}
+                    className="flex flex-col overflow-hidden rounded-2xl border border-[#D4A83A]/65 bg-[#FFF8F0] shadow-xs"
+                  >
+                    <div className="aspect-square w-full overflow-hidden bg-[#F6E9CC]">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <div className="space-y-2.5 p-3">
+                      <input
+                        type="text"
+                        value={photo.caption}
+                        onChange={(e) =>
+                          handleUpdateGalleryCaption(photo.id, e.target.value)
+                        }
+                        placeholder="Judul foto..."
+                        className="w-full rounded-lg border border-[#D4A83A]/70 bg-[#FFF3D8]/60 px-2.5 py-1.5 text-xs font-bold text-[#4A2A1A] focus:border-[#1F5C3F] focus:outline-none"
+                      />
+                      <div className="flex items-center gap-1.5">
+                        <label className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1 rounded-lg border border-[#1F5C3F] bg-[#FFF3D8] py-1.5 text-[11px] font-bold text-[#1F5C3F] hover:bg-[#1F5C3F] hover:text-white">
+                          <ImagePlus className="h-3 w-3" />
+                          <span>{isUploadingThis ? "Upload..." : "Ganti"}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            disabled={isUploadingThis}
+                            onChange={(e) =>
+                              handleReplaceGalleryPhoto(photo.id, e)
+                            }
+                            className="hidden"
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteGalleryPhoto(photo.id)}
+                          aria-label={`Hapus foto ${photo.caption}`}
+                          className="inline-flex items-center justify-center rounded-lg border border-[#C8321E]/35 bg-[#FFF3D8] p-1.5 text-[#C8321E] hover:bg-[#C8321E] hover:text-white"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: KELOLA ULASAN */}
       {activeTab === "reviews" && (
         <div className="mt-5 space-y-3.5">
           {reviews.length === 0 ? (

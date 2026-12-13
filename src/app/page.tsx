@@ -34,6 +34,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { HomeFeaturedMenus } from "@/components/HomeFeaturedMenus";
 import { ReviewsSection } from "@/components/ReviewsSection";
 import { GigiBalangDivider } from "@/components/GigiBalangDivider";
+import { LiveSiteImage } from "@/components/LiveSiteImage";
 
 const SERVICE_ICONS = {
   utensils: Utensils,
@@ -116,8 +117,9 @@ export default function HomePage() {
                 />
                 <div className="relative overflow-hidden rounded-b-3xl rounded-t-[72px] border-2 border-[#D4A83A] bg-[#F6E9CC] p-2 shadow-warm-lg sm:rounded-t-[110px]">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-b-2xl rounded-t-[64px] sm:rounded-t-[100px]">
-                    <img
-                      src="/images/oblok-nila.jpg"
+                    <LiveSiteImage
+                      slot="heroImage"
+                      fallbackSrc="/images/oblok-nila.jpg"
                       alt="Oblok Nila khas Betawi di atas daun pisang"
                       className="h-full w-full object-cover"
                     />
@@ -362,8 +364,9 @@ export default function HomePage() {
             <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
               <ScrollReveal direction="right" delay={100} className="lg:col-span-5">
                 <div className="overflow-hidden rounded-2xl border-2 border-[#D4A83A]/80 shadow-md">
-                  <img
-                    src="/images/dapur-mpok-tati.jpg"
+                  <LiveSiteImage
+                    slot="storyImage"
+                    fallbackSrc="/images/dapur-mpok-tati.jpg"
                     alt="Mpok Tati memasak di dapur keluarga Warung Masakan Betawi ARKA di Cakung Barat"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-700 hover:scale-105"
                   />

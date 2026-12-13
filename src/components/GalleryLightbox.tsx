@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
+import { fetchStoreSettings } from "@/lib/store";
 
 interface GalleryItem {
   id: string;
@@ -16,21 +17,39 @@ interface GalleryLightboxProps {
 }
 
 export function GalleryLightbox({ items }: GalleryLightboxProps) {
+  const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(items);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchStoreSettings().then(({ settings, source }) => {
+      if (
+        active &&
+        source === "supabase" &&
+        settings.galleryItems &&
+        settings.galleryItems.length > 0
+      ) {
+        setGalleryItems(settings.galleryItems);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const close = useCallback(() => setActiveIndex(null), []);
 
   const showPrev = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? null : (prev - 1 + items.length) % items.length
+      prev === null ? null : (prev - 1 + galleryItems.length) % galleryItems.length
     );
-  }, [items.length]);
+  }, [galleryItems.length]);
 
   const showNext = useCallback(() => {
     setActiveIndex((prev) =>
-      prev === null ? null : (prev + 1) % items.length
+      prev === null ? null : (prev + 1) % galleryItems.length
     );
-  }, [items.length]);
+  }, [galleryItems.length]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -49,12 +68,12 @@ export function GalleryLightbox({ items }: GalleryLightboxProps) {
     };
   }, [activeIndex, close, showPrev, showNext]);
 
-  const activePhoto = activeIndex !== null ? items[activeIndex] : null;
+  const activePhoto = activeIndex !== null ? galleryItems[activeIndex] : null;
 
   return (
     <>
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4">
-        {items.map((photo, idx) => (
+        {galleryItems.map((photo, idx) => (
           <ScrollReveal key={photo.id} direction="scale" delay={(idx % 4) * 70}>
             <button
               type="button"
@@ -134,7 +153,7 @@ export function GalleryLightbox({ items }: GalleryLightboxProps) {
                 <p className="text-xs text-[#6E4A36]">{activePhoto.alt}</p>
               </div>
               <span className="shrink-0 rounded-full border border-[#D4A83A]/60 bg-[#FFF8F0] px-3 py-1 text-xs font-bold text-[#1F5C3F]">
-                {activeIndex + 1} / {items.length}
+                {activeIndex + 1} / {galleryItems.length}
               </span>
             </div>
           </div>
