@@ -76,18 +76,24 @@ export default function KontakPage() {
         {/* Kolom Kiri: Peta, Alamat, Jam Operasional, Tombol WA */}
         <ScrollReveal direction="right" delay={100} className="space-y-6 lg:col-span-6">
           <div className="overflow-hidden rounded-2xl border border-[#D4A83A] bg-[#FFF3D8] shadow-warm">
-            {/* Embedded Map Cakung Barat */}
+            {/* Embedded Map Klinik Gardenia Medika, Jl. Tipar Cakung */}
             <div className="relative h-64 w-full border-b border-[#D4A83A]/50 bg-[#F6E9CC]">
               <iframe
-                title="Peta Warung Masakan Betawi ARKA - Cakung Barat, Jakarta Timur"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=106.9250%2C-6.1920%2C106.9550%2C-6.1720&layer=mapnik&marker=-6.1820%2C106.9400"
+                title="Peta Warung Masakan Betawi ARKA - Depan Klinik Gardenia Medika, Jl. Tipar Cakung"
+                src="https://maps.google.com/maps?q=Klinik%20Gardenia%20Medika,%20Jl.%20Tipar%20Cakung,%20Cakung%20Barat,%20Jakarta%20Timur&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 className="h-full w-full border-0"
                 loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg border border-[#D4A83A]/80 bg-[#FFF8F0]/95 px-3 py-1.5 text-xs font-bold text-[#4A2A1A] shadow-sm">
+              <a
+                href="https://maps.google.com/?q=Klinik+Gardenia+Medika,+Jl.+Tipar+Cakung,+Cakung+Barat,+Jakarta+Timur"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-lg border border-[#D4A83A]/80 bg-[#FFF8F0]/95 px-3 py-1.5 text-xs font-bold text-[#4A2A1A] shadow-sm transition-colors hover:bg-[#1F5C3F] hover:text-white"
+              >
                 <MapPin className="h-3.5 w-3.5 text-[#1F5C3F]" />
-                Cakung Barat, Jakarta Timur
-              </div>
+                Depan Klinik Gardenia Medika · Buka Maps
+              </a>
             </div>
 
             {/* Alamat & Jam Buka */}
@@ -99,8 +105,9 @@ export default function KontakPage() {
                     Alamat Lengkap
                   </h2>
                   <p className="mt-1 text-sm leading-relaxed text-[#6E4A36]">
-                    Jl. Raya Cakung Barat No. 18, Kel. Cakung Barat, Kec.
-                    Cakung, Jakarta Timur, DKI Jakarta 13910
+                    Depan Klinik Gardenia Medika, Jl. Tipar Cakung RT.2/RW.8,
+                    Cakung Barat, Kec. Cakung, Kota Jakarta Timur, DKI Jakarta
+                    13910
                   </p>
                 </div>
               </div>

@@ -122,8 +122,8 @@ export default function MenuPage() {
           className="mx-auto mb-2 h-16 w-auto object-contain"
         />
         <p className="text-xs font-semibold text-[#4A2A1A]">
-          Jl. Raya Cakung Barat No. 18, Kec. Cakung, Jakarta Timur · Buka setiap
-          hari 10.00 – 17.00 WIB
+          Depan Klinik Gardenia Medika, Jl. Tipar Cakung RT.2/RW.8, Cakung
+          Barat, Jakarta Timur 13910 · Buka setiap hari 10.00 – 17.00 WIB
         </p>
         <p className="mt-1 text-xs font-bold text-[#1F5C3F]">
           WhatsApp: {WA_PRIMARY_DISPLAY} · {WA_SECONDARY_DISPLAY}

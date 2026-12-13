@@ -101,6 +101,6 @@ Buka [http://localhost:3000](http://localhost:3000) di browser Anda. Untuk masuk
 
 - **Nama:** Warung Masakan Betawi ARKA
 - **Pemilik:** Moch Sapari
-- **Alamat:** Jl. Raya Cakung Barat No. 18, Kec. Cakung, Jakarta Timur 13910
+- **Alamat:** Depan Klinik Gardenia Medika, Jl. Tipar Cakung RT.2/RW.8, Cakung Barat, Kec. Cakung, Kota Jakarta Timur, DKI Jakarta 13910
 - **Jam Buka:** Setiap hari, 10.00 – 17.00 WIB
 - **WhatsApp:** `0897-9730-665 (Arie — Utama)` · `0858-1065-1514 (Mpok Tati — Cadangan)`

@@ -140,7 +140,8 @@ export function Footer() {
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1F5C3F]" />
                 <span>
-                  Jl. Raya Cakung Barat No. 18, Kec. Cakung, Jakarta Timur 13910
+                  Depan Klinik Gardenia Medika, Jl. Tipar Cakung RT.2/RW.8,
+                  Cakung Barat, Kec. Cakung, Jakarta Timur 13910
                 </span>
               </p>
             </div>
@@ -148,14 +149,14 @@ export function Footer() {
             {/* Mini Map */}
             <div className="overflow-hidden rounded-xl border border-[#D4A83A]/75 bg-[#FFF8F0] shadow-xs">
               <iframe
-                title="Peta Lokasi Warung Masakan Betawi ARKA Cakung Barat"
-                src="https://maps.google.com/maps?q=Cakung%20Barat,%20Jakarta%20Timur&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                title="Peta Lokasi Warung Masakan Betawi ARKA - Depan Klinik Gardenia Medika"
+                src="https://maps.google.com/maps?q=Klinik%20Gardenia%20Medika,%20Jl.%20Tipar%20Cakung,%20Cakung%20Barat,%20Jakarta%20Timur&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 className="h-32 w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <a
-                href="https://maps.google.com/?q=Cakung+Barat,+Jakarta+Timur"
+                href="https://maps.google.com/?q=Klinik+Gardenia+Medika,+Jl.+Tipar+Cakung,+Cakung+Barat,+Jakarta+Timur"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between border-t border-[#D4A83A]/35 bg-[#FFF3D8] px-3 py-2 text-xs font-bold text-[#1F5C3F] transition-colors hover:bg-[#FFF8F0]"
