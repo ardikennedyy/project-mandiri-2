@@ -11,6 +11,7 @@ import { ScrollEnhancements } from "@/components/ScrollEnhancements";
 import { StoreAnnouncementBanner } from "@/components/StoreAnnouncementBanner";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
+import { WelcomeSplash } from "@/components/WelcomeSplash";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -111,6 +112,7 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-[#FFF8F0] text-[#4A2A1A] antialiased">
         <ThemeProvider>
           <CartProvider>
+            <WelcomeSplash />
             <ScrollEnhancements />
             <Navbar />
             <StoreAnnouncementBanner />

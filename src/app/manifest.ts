@@ -52,6 +52,12 @@ export default function manifest(): MetadataRoute.Manifest {
         url: "/detail-paket",
         icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
       },
+      {
+        name: "Dapur Admin (Pengelola)",
+        short_name: "Admin",
+        url: "/admin",
+        icons: [{ src: "/icons/icon-192.png", sizes: "192x192" }],
+      },
     ],
   };
 }

@@ -222,7 +222,7 @@ export function Navbar() {
             onClick={() => setCreatorOpen(true)}
             title="Profil Pembuat Website (Ardi)"
             aria-label="Buka profil pembuat website"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4A83A] bg-[#FFF3D8] py-1 pl-1 pr-2.5 text-[11px] font-bold text-[#4A2A1A] shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4A83A] bg-[#FFF3D8] py-1 pl-1 pr-2 text-[11px] font-bold text-[#4A2A1A] shadow-xs sm:pr-2.5"
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A]">
               <img
@@ -233,6 +233,21 @@ export function Navbar() {
             </span>
             <span className="hidden sm:inline">Profil Pembuat</span>
           </button>
+
+          <Link
+            href="/admin"
+            prefetch={true}
+            title="Masuk Admin / Pengelola"
+            aria-label="Masuk Admin Pengelola"
+            className={`inline-flex h-9 items-center gap-1 rounded-xl border px-2 text-[11px] font-bold shadow-xs transition-colors ${
+              pathname.startsWith("/admin")
+                ? "border-[#1F5C3F] bg-[#1F5C3F] text-white"
+                : "border-[#D4A83A]/70 bg-[#FFF3D8] text-[#4A2A1A] hover:bg-[#F6E9CC]"
+            }`}
+          >
+            <Lock className="h-3.5 w-3.5 text-[#D4A83A]" />
+            <span className="hidden sm:inline">Admin</span>
+          </Link>
 
           <button
             type="button"
