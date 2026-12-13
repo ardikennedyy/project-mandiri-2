@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
+import { Lock, Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { buildGeneralOrderUrl } from "@/lib/whatsapp";
 import { useCart } from "@/context/CartContext";
 import { ThemeToggle } from "./ThemeToggle";
@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { href: "/menu", label: "Menu" },
   { href: "/detail-paket", label: "Paket & Catering" },
   { href: "/kontak", label: "Kontak" },
+  { href: "/admin", label: "Admin", isAdmin: true },
 ];
 
 export function Navbar() {
@@ -124,13 +125,16 @@ export function Navbar() {
                   if (link.href !== pathname) setPendingHref(link.href);
                 }}
                 data-active={isActive ? "true" : "false"}
-                className={`hover-underline whitespace-nowrap py-1 text-sm font-semibold transition-colors duration-150 ${
+                className={`hover-underline inline-flex items-center gap-1.5 whitespace-nowrap py-1 text-sm font-semibold transition-colors duration-150 ${
                   isActive
                     ? "text-[#1F5C3F]"
                     : "text-[#4A2A1A]/80 hover:text-[#1F5C3F]"
                 }`}
               >
-                {link.label}
+                {"isAdmin" in link && link.isAdmin && (
+                  <Lock className="h-3.5 w-3.5 text-[#D4A83A]" />
+                )}
+                <span>{link.label}</span>
               </Link>
             );
           })}
@@ -262,13 +266,20 @@ export function Navbar() {
                     href={link.href}
                     prefetch={true}
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                    className={`flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                       isActive
                         ? "bg-[#1F5C3F] text-white"
                         : "text-[#4A2A1A] hover:bg-[#FFF3D8]"
                     }`}
                   >
-                    {link.label}
+                    {"isAdmin" in link && link.isAdmin && (
+                      <Lock className="h-4 w-4 text-[#D4A83A]" />
+                    )}
+                    <span>
+                      {"isAdmin" in link && link.isAdmin
+                        ? "Masuk Admin (Pengelola)"
+                        : link.label}
+                    </span>
                   </Link>
                 );
               })}
