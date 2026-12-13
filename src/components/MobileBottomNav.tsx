@@ -37,6 +37,7 @@ export function MobileBottomNav() {
             <Link
               key={tab.href}
               href={tab.href}
+              prefetch={true}
               className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[10px] font-bold transition-colors ${
                 isActive
                   ? "text-[#1F5C3F]"

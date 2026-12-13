@@ -27,7 +27,7 @@ export function ScrollReveal({
   className = "",
   direction = "up",
   delay = 0,
-  duration = 700,
+  duration = 450,
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);

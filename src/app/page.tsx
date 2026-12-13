@@ -46,8 +46,7 @@ export default function HomePage() {
     <div className="pb-6">
       {/* 1. HERO SECTION DALAM BINGKAI LENGKUNG EMAS */}
       <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10 lg:px-8">
-        <ScrollReveal direction="scale" duration={800}>
-          <div className="relative rounded-b-3xl rounded-t-[84px] border-2 border-[#D4A83A] bg-gradient-to-b from-[#FFF3D8] via-[#FFF6E3] to-[#FFF3D8] px-6 py-10 shadow-warm-lg sm:rounded-t-[140px] sm:px-10 sm:py-14 lg:rounded-t-[180px] lg:px-14 lg:py-16">
+        <div className="relative rounded-b-3xl rounded-t-[84px] border-2 border-[#D4A83A] bg-gradient-to-b from-[#FFF3D8] via-[#FFF6E3] to-[#FFF3D8] px-6 py-10 shadow-warm-lg sm:rounded-t-[140px] sm:px-10 sm:py-14 lg:rounded-t-[180px] lg:px-14 lg:py-16">
           {/* Ornamen Belah Ketupat Emas di Puncak Lengkung */}
           <div
             className="absolute -top-3 left-1/2 h-6 w-6 -translate-x-1/2 rotate-45 rounded-sm border-2 border-[#D4A83A] bg-[#FFF8F0]"
@@ -150,7 +149,6 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        </ScrollReveal>
       </section>
 
       {/* 2. TRUST ROW (3 POIN KEUNGGULAN) */}

@@ -108,6 +108,7 @@ export function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={true}
                 onClick={() => {
                   if (link.href !== pathname) setPendingHref(link.href);
                 }}
@@ -207,6 +208,7 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    prefetch={true}
                     onClick={() => setMobileOpen(false)}
                     className={`rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                       isActive

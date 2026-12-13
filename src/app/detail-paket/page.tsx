@@ -107,14 +107,10 @@ export default function DetailPaketPage() {
         </span>
       </nav>
 
-      {/* Main Product Section */}
+      {/* Main Product Section (Tampil instan tanpa delay) */}
       <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Column: Arched Gold Frame Photo + 3 Info Chips */}
-        <ScrollReveal
-          direction="right"
-          duration={750}
-          className="space-y-4 lg:col-span-6"
-        >
+        <div className="space-y-4 lg:col-span-6">
           <div className="overflow-hidden rounded-b-3xl rounded-t-[120px] border-2 border-[#D4A83A] bg-[#FFF3D8] p-2.5 shadow-warm-lg sm:rounded-t-[170px]">
             <div className="relative aspect-[4/3] overflow-hidden rounded-b-2xl rounded-t-[110px] sm:rounded-t-[160px]">
               <img
@@ -157,15 +153,10 @@ export default function DetailPaketPage() {
               </span>
             </div>
           </div>
-        </ScrollReveal>
+        </div>
 
         {/* Right Column: Interactive Order Calculator */}
-        <ScrollReveal
-          direction="left"
-          delay={120}
-          duration={750}
-          className="rounded-3xl border border-[#D4A83A] bg-[#FFF3D8] p-6 shadow-warm-lg sm:p-8 lg:col-span-6"
-        >
+        <div className="rounded-3xl border border-[#D4A83A] bg-[#FFF3D8] p-6 shadow-warm-lg sm:p-8 lg:col-span-6">
           <span className="text-xs font-extrabold uppercase tracking-widest text-[#1F5C3F]">
             Hidangan Khas Betawi
           </span>
@@ -356,7 +347,7 @@ export default function DetailPaketPage() {
               <span>Pesan via WhatsApp</span>
             </button>
           </div>
-        </ScrollReveal>
+        </div>
       </section>
 
       {/* Pilihan Menu Favorit Lainnya */}

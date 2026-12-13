@@ -16,7 +16,6 @@ import {
   WA_SECONDARY_NUMBER,
   buildWhatsAppUrl,
 } from "@/lib/whatsapp";
-import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function KontakPage() {
   const [nama, setNama] = useState("");
@@ -53,9 +52,8 @@ export default function KontakPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Header Arched Banner */}
-      <ScrollReveal direction="scale" duration={750}>
-        <section className="rounded-b-2xl rounded-t-[84px] border-2 border-[#D4A83A] bg-[#FFF3D8] px-6 py-10 text-center shadow-warm sm:rounded-t-[150px] sm:px-12 sm:py-12">
+      {/* Header Arched Banner (Tampil instan tanpa delay) */}
+      <section className="rounded-b-2xl rounded-t-[84px] border-2 border-[#D4A83A] bg-[#FFF3D8] px-6 py-10 text-center shadow-warm sm:rounded-t-[150px] sm:px-12 sm:py-12">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4A83A]/70 bg-[#FFF8F0] px-4 py-1 text-xs font-bold text-[#1F5C3F]">
           <MapPin className="h-3.5 w-3.5" />
           Cakung Barat, Jakarta Timur
@@ -69,12 +67,11 @@ export default function KontakPage() {
           hangat.
         </p>
       </section>
-      </ScrollReveal>
 
       {/* Two Columns */}
       <section className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Kolom Kiri: Peta, Alamat, Jam Operasional, Tombol WA */}
-        <ScrollReveal direction="right" delay={100} className="space-y-6 lg:col-span-6">
+        <div className="space-y-6 lg:col-span-6">
           <div className="overflow-hidden rounded-2xl border border-[#D4A83A] bg-[#FFF3D8] shadow-warm">
             {/* Embedded Map Klinik Gardenia Medika, Jl. Tipar Cakung */}
             <div className="relative h-64 w-full border-b border-[#D4A83A]/50 bg-[#F6E9CC]">
@@ -163,10 +160,10 @@ export default function KontakPage() {
               </a>
             </div>
           </div>
-        </ScrollReveal>
+        </div>
 
         {/* Kolom Kanan: Formulir Pemesanan Cepat */}
-        <ScrollReveal direction="left" delay={180} className="rounded-2xl border border-[#D4A83A] bg-[#FFF3D8] p-6 shadow-warm sm:p-8 lg:col-span-6">
+        <div className="rounded-2xl border border-[#D4A83A] bg-[#FFF3D8] p-6 shadow-warm sm:p-8 lg:col-span-6">
           <span className="text-xs font-extrabold uppercase tracking-widest text-[#1F5C3F]">
             Formulir Pemesanan Cepat
           </span>
@@ -260,7 +257,7 @@ export default function KontakPage() {
               <span>Kirim Pesanan via WhatsApp</span>
             </button>
           </form>
-        </ScrollReveal>
+        </div>
       </section>
     </div>
   );

@@ -34,6 +34,53 @@ interface DbReviewRow {
   created_at: string;
 }
 
+// =========================================================
+// In-Memory Cache + Request Deduplication (Instant Page Nav)
+// =========================================================
+const CACHE_TTL_MS = 45_000;
+
+let menusCache: {
+  data: { items: MenuItem[]; source: "supabase" | "fallback"; error?: string };
+  ts: number;
+} | null = null;
+let menusInFlight: Promise<{
+  items: MenuItem[];
+  source: "supabase" | "fallback";
+  error?: string;
+}> | null = null;
+
+let reviewsCache: {
+  data: { items: ReviewItem[]; source: "supabase" | "fallback"; error?: string };
+  ts: number;
+} | null = null;
+let reviewsInFlight: Promise<{
+  items: ReviewItem[];
+  source: "supabase" | "fallback";
+  error?: string;
+}> | null = null;
+
+let settingsCache: {
+  data: { settings: StoreSettings; source: "supabase" | "fallback"; error?: string };
+  ts: number;
+} | null = null;
+let settingsInFlight: Promise<{
+  settings: StoreSettings;
+  source: "supabase" | "fallback";
+  error?: string;
+}> | null = null;
+
+export function invalidateMenusCache() {
+  menusCache = null;
+}
+
+export function invalidateReviewsCache() {
+  reviewsCache = null;
+}
+
+export function invalidateSettingsCache() {
+  settingsCache = null;
+}
+
 function mapDbMenu(row: DbMenuRow): MenuItem {
   return {
     id: row.id,
@@ -51,38 +98,56 @@ function mapDbMenu(row: DbMenuRow): MenuItem {
   };
 }
 
-export async function fetchMenus(): Promise<{
+export async function fetchMenus(forceRefresh = false): Promise<{
   items: MenuItem[];
   source: "supabase" | "fallback";
   error?: string;
 }> {
+  if (
+    !forceRefresh &&
+    menusCache &&
+    Date.now() - menusCache.ts < CACHE_TTL_MS
+  ) {
+    return menusCache.data;
+  }
+
+  if (!forceRefresh && menusInFlight) {
+    return menusInFlight;
+  }
+
   const supabase = getSupabaseClient();
   if (!supabase) {
     return { items: MENU_ITEMS, source: "fallback" };
   }
 
-  const { data, error } = await supabase
-    .from("menus")
-    .select("*")
-    .order("sort_order", { ascending: true })
-    .order("created_at", { ascending: true });
+  menusInFlight = (async () => {
+    const { data, error } = await supabase
+      .from("menus")
+      .select("*")
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: true });
 
-  if (error || !data) {
-    return {
-      items: MENU_ITEMS,
-      source: "fallback",
-      error: error?.message,
+    if (error || !data) {
+      return {
+        items: MENU_ITEMS,
+        source: "fallback" as const,
+        error: error?.message,
+      };
+    }
+
+    const result = {
+      items: (data as DbMenuRow[]).map(mapDbMenu),
+      source: "supabase" as const,
     };
-  }
+    menusCache = { data: result, ts: Date.now() };
+    return result;
+  })();
 
-  if (data.length === 0) {
-    return { items: [], source: "supabase" };
+  try {
+    return await menusInFlight;
+  } finally {
+    menusInFlight = null;
   }
-
-  return {
-    items: (data as DbMenuRow[]).map(mapDbMenu),
-    source: "supabase",
-  };
 }
 
 export async function upsertMenu(
@@ -115,6 +180,7 @@ export async function upsertMenu(
   if (error) {
     return { ok: false, error: error.message };
   }
+  invalidateMenusCache();
   return { ok: true };
 }
 
@@ -135,6 +201,7 @@ export async function toggleMenuAvailability(
   if (error) {
     return { ok: false, error: error.message };
   }
+  invalidateMenusCache();
   return { ok: true };
 }
 
@@ -155,6 +222,7 @@ export async function markAllMenusAvailable(): Promise<{
   if (error) {
     return { ok: false, error: error.message };
   }
+  invalidateMenusCache();
   return { ok: true };
 }
 
@@ -179,37 +247,64 @@ export async function updateMenuOrderBatch(
   if (failed?.error) {
     return { ok: false, error: failed.error.message };
   }
+  invalidateMenusCache();
   return { ok: true };
 }
 
-export async function fetchStoreSettings(): Promise<{
+export async function fetchStoreSettings(forceRefresh = false): Promise<{
   settings: StoreSettings;
   source: "supabase" | "fallback";
   error?: string;
 }> {
+  if (
+    !forceRefresh &&
+    settingsCache &&
+    Date.now() - settingsCache.ts < CACHE_TTL_MS
+  ) {
+    return settingsCache.data;
+  }
+
+  if (!forceRefresh && settingsInFlight) {
+    return settingsInFlight;
+  }
+
   const fallback: StoreSettings = { isHoliday: false, announcement: "" };
   const supabase = getSupabaseClient();
   if (!supabase) {
     return { settings: fallback, source: "fallback" };
   }
 
-  const { data, error } = await supabase
-    .from("store_settings")
-    .select("*")
-    .eq("id", "main")
-    .maybeSingle();
+  settingsInFlight = (async () => {
+    const { data, error } = await supabase
+      .from("store_settings")
+      .select("*")
+      .eq("id", "main")
+      .maybeSingle();
 
-  if (error || !data) {
-    return { settings: fallback, source: "fallback", error: error?.message };
+    if (error || !data) {
+      return {
+        settings: fallback,
+        source: "fallback" as const,
+        error: error?.message,
+      };
+    }
+
+    const result = {
+      settings: {
+        isHoliday: Boolean(data.is_holiday),
+        announcement: String(data.announcement ?? ""),
+      },
+      source: "supabase" as const,
+    };
+    settingsCache = { data: result, ts: Date.now() };
+    return result;
+  })();
+
+  try {
+    return await settingsInFlight;
+  } finally {
+    settingsInFlight = null;
   }
-
-  return {
-    settings: {
-      isHoliday: Boolean(data.is_holiday),
-      announcement: String(data.announcement ?? ""),
-    },
-    source: "supabase",
-  };
 }
 
 export async function updateStoreSettings(
@@ -233,6 +328,7 @@ export async function updateStoreSettings(
   if (error) {
     return { ok: false, error: error.message };
   }
+  invalidateSettingsCache();
   return { ok: true };
 }
 
@@ -248,6 +344,7 @@ export async function deleteMenu(
   if (error) {
     return { ok: false, error: error.message };
   }
+  invalidateMenusCache();
   return { ok: true };
 }
 
@@ -277,40 +374,62 @@ export async function uploadMenuImage(
   return { ok: true, url: data.publicUrl };
 }
 
-export async function fetchReviews(): Promise<{
+export async function fetchReviews(forceRefresh = false): Promise<{
   items: ReviewItem[];
   source: "supabase" | "fallback";
   error?: string;
 }> {
+  if (
+    !forceRefresh &&
+    reviewsCache &&
+    Date.now() - reviewsCache.ts < CACHE_TTL_MS
+  ) {
+    return reviewsCache.data;
+  }
+
+  if (!forceRefresh && reviewsInFlight) {
+    return reviewsInFlight;
+  }
+
   const supabase = getSupabaseClient();
   if (!supabase) {
     return { items: TESTIMONIALS, source: "fallback" };
   }
 
-  const { data, error } = await supabase
-    .from("reviews")
-    .select("*")
-    .order("created_at", { ascending: false });
+  reviewsInFlight = (async () => {
+    const { data, error } = await supabase
+      .from("reviews")
+      .select("*")
+      .order("created_at", { ascending: false });
 
-  if (error || !data) {
-    return {
-      items: TESTIMONIALS,
-      source: "fallback",
-      error: error?.message,
+    if (error || !data) {
+      return {
+        items: TESTIMONIALS,
+        source: "fallback" as const,
+        error: error?.message,
+      };
+    }
+
+    const result = {
+      items: (data as DbReviewRow[]).map((row) => ({
+        id: row.id,
+        name: row.name,
+        location: row.location,
+        quote: row.quote,
+        rating: row.rating,
+        createdAt: row.created_at,
+      })),
+      source: "supabase" as const,
     };
-  }
+    reviewsCache = { data: result, ts: Date.now() };
+    return result;
+  })();
 
-  return {
-    items: (data as DbReviewRow[]).map((row) => ({
-      id: row.id,
-      name: row.name,
-      location: row.location,
-      quote: row.quote,
-      rating: row.rating,
-      createdAt: row.created_at,
-    })),
-    source: "supabase",
-  };
+  try {
+    return await reviewsInFlight;
+  } finally {
+    reviewsInFlight = null;
+  }
 }
 
 export async function submitReview(input: {
@@ -339,6 +458,7 @@ export async function submitReview(input: {
     return { ok: false, error: error?.message || "Gagal menyimpan ulasan." };
   }
 
+  invalidateReviewsCache();
   const row = data as DbReviewRow;
   return {
     ok: true,
@@ -365,5 +485,6 @@ export async function deleteReview(
   if (error) {
     return { ok: false, error: error.message };
   }
+  invalidateReviewsCache();
   return { ok: true };
 }

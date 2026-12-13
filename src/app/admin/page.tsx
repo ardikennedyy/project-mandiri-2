@@ -141,9 +141,9 @@ export default function AdminPage() {
   const loadData = useCallback(async () => {
     setLoading(true);
     const [menuRes, reviewRes, settingsRes] = await Promise.all([
-      fetchMenus(),
-      fetchReviews(),
-      fetchStoreSettings(),
+      fetchMenus(true),
+      fetchReviews(true),
+      fetchStoreSettings(true),
     ]);
     setMenus(menuRes.items);
     setReviews(reviewRes.items);

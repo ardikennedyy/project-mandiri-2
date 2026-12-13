@@ -161,9 +161,8 @@ export default function MenuPage() {
         </div>
       </div>
 
-      {/* Header Banner (Layar normal) */}
-      <ScrollReveal direction="scale" duration={750} className="no-print">
-        <section className="relative overflow-hidden rounded-3xl border-2 border-[#D4A83A] bg-[#FFF3D8] px-6 py-8 shadow-warm-lg sm:px-10 sm:py-10">
+      {/* Header Banner (Tampil instan tanpa delay) */}
+      <section className="no-print relative overflow-hidden rounded-3xl border-2 border-[#D4A83A] bg-[#FFF3D8] px-6 py-8 shadow-warm-lg sm:px-10 sm:py-10">
           <div className="pointer-events-none absolute right-5 top-5 text-[#D4A83A]/35">
             <RumahBetawiSvg className="h-20 w-28" />
           </div>
@@ -226,11 +225,9 @@ export default function MenuPage() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
 
       {/* Search Bar, Category Tabs, Filter Tidak Pedas & Sort */}
-      <ScrollReveal delay={100} className="no-print relative z-20">
-        <section className="mt-8 space-y-4">
+      <section className="no-print relative z-20 mt-8 space-y-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             {/* Search Input */}
             <div className="relative w-full md:max-w-sm">
@@ -380,7 +377,6 @@ export default function MenuPage() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
 
       {/* Menu Grid */}
       <section className="no-print relative z-10 mt-8">
