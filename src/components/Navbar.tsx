@@ -78,13 +78,13 @@ export function Navbar() {
           <div className="animate-nav-shimmer h-full w-1/3 rounded-full bg-gradient-to-r from-[#D4A83A] via-[#1F5C3F] to-[#D4A83A]" />
         </div>
       )}
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-[#1F5C3F] transition-opacity hover:opacity-90"
+          className="group flex shrink-0 items-center gap-2.5 text-[#1F5C3F] transition-opacity hover:opacity-90"
         >
-          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A]/70 bg-[#FFF8F0] p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A]/70 bg-[#FFF8F0] p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
             <img
               src="/images/logo-arka-icon.png"
               alt="Logo Warung Masakan Betawi ARKA"
@@ -92,14 +92,14 @@ export function Navbar() {
             />
           </span>
           <div className="leading-tight">
-            <span className="block font-[var(--font-bricolage)] text-base font-extrabold tracking-tight text-[#1F5C3F] sm:text-lg">
+            <span className="block whitespace-nowrap font-[var(--font-bricolage)] text-sm font-extrabold tracking-tight text-[#1F5C3F] sm:text-base xl:text-lg">
               Warung Masakan Betawi <span className="text-[#4A2A1A]">ARKA</span>
             </span>
           </div>
         </Link>
 
         {/* Center Navigation (Desktop) dengan Underline Hover */}
-        <nav className="hidden items-center gap-5 lg:flex lg:gap-7" aria-label="Navigasi Utama">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Navigasi Utama">
           {NAV_LINKS.map((link) => {
             const isActive =
               pendingHref !== null
@@ -116,7 +116,7 @@ export function Navbar() {
                   if (link.href !== pathname) setPendingHref(link.href);
                 }}
                 data-active={isActive ? "true" : "false"}
-                className={`hover-underline py-1 text-sm font-semibold transition-colors duration-150 ${
+                className={`hover-underline whitespace-nowrap py-1 text-sm font-semibold transition-colors duration-150 ${
                   isActive
                     ? "text-[#1F5C3F]"
                     : "text-[#4A2A1A]/80 hover:text-[#1F5C3F]"
@@ -129,7 +129,7 @@ export function Navbar() {
         </nav>
 
         {/* Right CTA + Theme + Cart + Profil Pembuat (Desktop) */}
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex xl:gap-3">
           <ThemeToggle />
 
           <button
@@ -137,7 +137,7 @@ export function Navbar() {
             type="button"
             onClick={openCart}
             aria-label="Buka keranjang pesanan"
-            className={`relative inline-flex items-center justify-center rounded-xl border border-[#D4A83A]/70 bg-[#FFF3D8] p-2.5 text-[#1F5C3F] shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D4A83A] hover:bg-[#F6E9CC] ${
+            className={`relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#D4A83A]/70 bg-[#FFF3D8] text-[#1F5C3F] shadow-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#D4A83A] hover:bg-[#F6E9CC] ${
               cartPulseKey > 0 ? "animate-cart-pop" : ""
             }`}
           >
@@ -149,14 +149,20 @@ export function Navbar() {
             )}
           </button>
 
+          <span
+            aria-hidden="true"
+            className="mx-0.5 hidden h-5 w-px bg-[#D4A83A]/45 xl:inline-block"
+          />
+
           <a
             href={buildGeneralOrderUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[#25D366] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1DB954] hover:shadow-md active:scale-[0.98] xl:px-4 xl:text-sm"
+            className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-[#25D366] px-3.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1DB954] hover:shadow-md active:scale-[0.98] xl:px-4 xl:text-sm"
           >
             <MessageCircle className="h-4 w-4 shrink-0" />
-            <span>Pesan via WhatsApp</span>
+            <span className="xl:hidden">Pesan WA</span>
+            <span className="hidden xl:inline">Pesan via WhatsApp</span>
           </a>
 
           {/* Tombol Profil Pembuat (Foto Ardi + Teks "Profil Pembuat") */}
@@ -165,7 +171,7 @@ export function Navbar() {
             onClick={() => setCreatorOpen(true)}
             title="Profil Pembuat Website — Mochamad Ardiansyah"
             aria-label="Buka profil pembuat website"
-            className="group inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-[#D4A83A] bg-[#FFF3D8] py-1.5 pl-1.5 pr-3 text-xs font-bold text-[#4A2A1A] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F5C3F] hover:bg-[#F6E9CC] hover:text-[#1F5C3F] hover:shadow-sm"
+            className="group inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-xl border border-[#D4A83A] bg-[#FFF3D8] pl-1.5 pr-3 text-xs font-bold text-[#4A2A1A] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1F5C3F] hover:bg-[#F6E9CC] hover:text-[#1F5C3F] hover:shadow-sm"
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A] bg-[#FFF8F0]">
               <img
