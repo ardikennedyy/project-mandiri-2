@@ -7,7 +7,8 @@ import { fetchReviews, submitReview, type ReviewItem } from "@/lib/store";
 import { ScrollReveal } from "./ScrollReveal";
 
 export function ReviewsSection() {
-  const [reviews, setReviews] = useState<ReviewItem[]>(TESTIMONIALS);
+  const [reviews, setReviews] = useState<ReviewItem[]>([]);
+  const [loadingReviews, setLoadingReviews] = useState(true);
   const [showForm, setShowForm] = useState(false);
 
   const [name, setName] = useState("");
@@ -23,8 +24,13 @@ export function ReviewsSection() {
   useEffect(() => {
     let active = true;
     fetchReviews().then(({ items, source }) => {
-      if (!active || source !== "supabase" || items.length === 0) return;
-      setReviews(items);
+      if (!active) return;
+      if (source === "supabase") {
+        setReviews(items);
+      } else {
+        setReviews(TESTIMONIALS);
+      }
+      setLoadingReviews(false);
     });
     return () => {
       active = false;
@@ -238,28 +244,59 @@ export function ReviewsSection() {
       )}
 
       {/* Daftar Kartu Ulasan */}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        {reviews.slice(0, 9).map((t, idx) => (
-          <ScrollReveal key={t.id} delay={(idx % 3) * 90} className="h-full">
-            <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D4A83A]/60 bg-[#FFF3D8] p-6 shadow-warm transition-all duration-300 hover:-translate-y-1 hover:shadow-warm-lg">
-              <div>
-                <div className="mb-3 flex gap-1 text-[#D4A83A]">
-                  {Array.from({ length: t.rating }).map((_, starIdx) => (
-                    <Star key={starIdx} className="h-4 w-4 fill-[#D4A83A]" />
-                  ))}
+      {loadingReviews ? (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <div
+              key={i}
+              className="h-44 animate-pulse rounded-2xl border border-[#D4A83A]/40 bg-[#FFF3D8]/70 p-6"
+            />
+          ))}
+        </div>
+      ) : reviews.length === 0 ? (
+        <div className="rounded-2xl border border-[#D4A83A]/60 bg-[#FFF3D8] px-6 py-10 text-center shadow-warm">
+          <p className="font-[var(--font-bricolage)] text-lg font-extrabold text-[#4A2A1A]">
+            Belum ada ulasan pelanggan
+          </p>
+          <p className="mt-1.5 text-sm text-[#6E4A36]">
+            Jadilah yang pertama membagikan pengalaman makan Anda di Warung
+            Masakan Betawi ARKA!
+          </p>
+          {!showForm && (
+            <button
+              type="button"
+              onClick={() => setShowForm(true)}
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1F5C3F] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-[#16442E]"
+            >
+              <MessageSquarePlus className="h-4 w-4" />
+              <span>Tulis Ulasan Pertama</span>
+            </button>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {reviews.slice(0, 9).map((t, idx) => (
+            <ScrollReveal key={t.id} delay={(idx % 3) * 90} className="h-full">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#D4A83A]/60 bg-[#FFF3D8] p-6 shadow-warm transition-all duration-300 hover:-translate-y-1 hover:shadow-warm-lg">
+                <div>
+                  <div className="mb-3 flex gap-1 text-[#D4A83A]">
+                    {Array.from({ length: t.rating }).map((_, starIdx) => (
+                      <Star key={starIdx} className="h-4 w-4 fill-[#D4A83A]" />
+                    ))}
+                  </div>
+                  <p className="text-sm italic leading-relaxed text-[#4A2A1A]">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
                 </div>
-                <p className="text-sm italic leading-relaxed text-[#4A2A1A]">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
+                <div className="mt-4 border-t border-[#D4A83A]/30 pt-3">
+                  <p className="text-sm font-bold text-[#1F5C3F]">{t.name}</p>
+                  <p className="text-xs text-[#6E4A36]">{t.location}</p>
+                </div>
               </div>
-              <div className="mt-4 border-t border-[#D4A83A]/30 pt-3">
-                <p className="text-sm font-bold text-[#1F5C3F]">{t.name}</p>
-                <p className="text-xs text-[#6E4A36]">{t.location}</p>
-              </div>
-            </div>
-          </ScrollReveal>
-        ))}
-      </div>
+            </ScrollReveal>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
