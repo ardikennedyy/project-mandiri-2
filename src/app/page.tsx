@@ -46,8 +46,8 @@ export default function HomePage() {
   return (
     <div className="pb-6">
       {/* 1. HERO SECTION DALAM BINGKAI LENGKUNG EMAS */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-10 lg:px-8">
-        <div className="relative rounded-b-3xl rounded-t-[84px] border-2 border-[#D4A83A] bg-gradient-to-b from-[#FFF3D8] via-[#FFF6E3] to-[#FFF3D8] px-6 py-10 shadow-warm-lg sm:rounded-t-[140px] sm:px-10 sm:py-14 lg:rounded-t-[180px] lg:px-14 lg:py-16">
+      <section className="mx-auto max-w-6xl px-3.5 pt-5 sm:px-6 sm:pt-10 lg:px-8">
+        <div className="relative rounded-b-3xl rounded-t-[68px] border-2 border-[#D4A83A] bg-gradient-to-b from-[#FFF3D8] via-[#FFF6E3] to-[#FFF3D8] px-4 py-8 shadow-warm-lg sm:rounded-t-[140px] sm:px-10 sm:py-14 lg:rounded-t-[180px] lg:px-14 lg:py-16">
           {/* Ornamen Belah Ketupat Emas di Puncak Lengkung */}
           <div
             className="absolute -top-3 left-1/2 h-6 w-6 -translate-x-1/2 rotate-45 rounded-sm border-2 border-[#D4A83A] bg-[#FFF8F0]"
@@ -71,7 +71,7 @@ export default function HomePage() {
                 <p className="font-[var(--font-bricolage)] text-lg font-bold tracking-wide text-[#1F5C3F] sm:text-xl">
                   Warung Masakan Betawi
                 </p>
-                <h1 className="font-[var(--font-bricolage)] text-5xl font-extrabold tracking-tight text-[#4A2A1A] sm:text-6xl lg:text-7xl">
+                <h1 className="font-[var(--font-bricolage)] text-4xl font-extrabold tracking-tight text-[#4A2A1A] sm:text-6xl lg:text-7xl">
                   ARKA
                 </h1>
               </div>

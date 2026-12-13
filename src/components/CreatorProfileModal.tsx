@@ -87,7 +87,7 @@ export function CreatorProfileModal({
 
               {/* Polaroid Frame */}
               <div className="-rotate-1 rounded-sm border border-[#D4A83A]/40 bg-white p-3 pb-4 shadow-warm-lg transition-transform duration-300 hover:rotate-0">
-                <div className="aspect-[4/5] w-56 overflow-hidden rounded-xs bg-[#F6E9CC] sm:w-60">
+                <div className="aspect-[4/5] w-52 max-w-[70vw] overflow-hidden rounded-xs bg-[#F6E9CC] sm:w-60">
                   <img
                     src="/images/creator-ardi.jpg"
                     alt="Foto Mochamad Ardiansyah (Ardi)"

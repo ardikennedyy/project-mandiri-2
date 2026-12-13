@@ -23,7 +23,7 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Navigasi Bawah Mobile"
-      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[#D4A83A]/55 bg-[#FFF8F0]/95 backdrop-blur-md shadow-[0_-4px_20px_-6px_rgba(74,42,26,0.12)] md:hidden"
+      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-[#D4A83A]/55 bg-[#FFF8F0]/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur-md shadow-[0_-4px_20px_-6px_rgba(74,42,26,0.12)] md:hidden"
     >
       <div className="mx-auto grid max-w-md grid-cols-5 px-1 py-1.5">
         {MOBILE_TABS.map((tab) => {

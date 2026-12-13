@@ -334,7 +334,7 @@ export default function MenuPage() {
                   role="listbox"
                   aria-label="Pilihan urutan menu"
                   onMouseLeave={() => setHoveredSortIndex(null)}
-                  className="absolute right-0 z-30 mt-2 w-56 origin-top-right overflow-hidden rounded-2xl border border-[#D4A83A] bg-[#FFF8F0] p-1.5 shadow-warm-lg animate-page-in"
+                  className="absolute left-0 z-30 mt-2 w-56 origin-top-left overflow-hidden rounded-2xl border border-[#D4A83A] bg-[#FFF8F0] p-1.5 shadow-warm-lg animate-page-in sm:left-auto sm:right-0 sm:origin-top-right"
                 >
                   <div className="relative">
                     {/* Sliding Forest Green Highlight Pill yang mengikuti arah pointer */}

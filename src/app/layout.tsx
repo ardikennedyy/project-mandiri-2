@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Nunito } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
@@ -10,6 +10,7 @@ import { CartDrawer } from "@/components/CartDrawer";
 import { ScrollEnhancements } from "@/components/ScrollEnhancements";
 import { StoreAnnouncementBanner } from "@/components/StoreAnnouncementBanner";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -31,8 +32,28 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_URL}`
   : "http://localhost:3000";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#1F5C3F" },
+    { media: "(prefers-color-scheme: dark)", color: "#16110D" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: "Warung Masakan Betawi ARKA",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Warung ARKA",
+  },
+  icons: {
+    apple: "/icons/apple-touch-icon.png",
+  },
   title: "Warung Masakan Betawi ARKA | Gurih, Sedap, Bumbu Melimpah!",
   description:
     "Masakan rumahan khas Betawi otentik di Cakung Barat, Jakarta Timur. Sedia Oblok Nila, Sayur Bandeng Pucung, Sayur Asem, Nasi Box, dan Catering Acara. Buka setiap hari 10.00 - 17.00 WIB.",
@@ -97,6 +118,7 @@ export default function RootLayout({
             <Footer />
             <CartDrawer />
             <FloatingWhatsApp />
+            <PwaInstallPrompt />
             <MobileBottomNav />
           </CartProvider>
         </ThemeProvider>

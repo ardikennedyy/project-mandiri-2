@@ -78,21 +78,29 @@ export function Navbar() {
           <div className="animate-nav-shimmer h-full w-1/3 rounded-full bg-gradient-to-r from-[#D4A83A] via-[#1F5C3F] to-[#D4A83A]" />
         </div>
       )}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-3 sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
         {/* Brand Logo */}
         <Link
           href="/"
-          className="group flex shrink-0 items-center gap-2.5 text-[#1F5C3F] transition-opacity hover:opacity-90"
+          className="group flex min-w-0 shrink items-center gap-2 text-[#1F5C3F] transition-opacity hover:opacity-90 sm:shrink-0 sm:gap-2.5"
         >
-          <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A]/70 bg-[#FFF8F0] p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D4A83A]/70 bg-[#FFF8F0] p-0.5 shadow-xs transition-transform duration-300 group-hover:scale-105">
             <img
               src="/images/logo-arka-icon.png"
               alt="Logo Warung Masakan Betawi ARKA"
               className="h-full w-full rounded-full object-contain"
             />
           </span>
-          <div className="leading-tight">
-            <span className="block whitespace-nowrap font-[var(--font-bricolage)] text-sm font-extrabold tracking-tight text-[#1F5C3F] sm:text-base xl:text-lg">
+          <div className="min-w-0 leading-tight">
+            {/* Compact title on very small phones (< sm) */}
+            <span className="block truncate font-[var(--font-bricolage)] text-[11px] font-bold text-[#1F5C3F] sm:hidden">
+              Warung Betawi
+            </span>
+            <span className="block font-[var(--font-bricolage)] text-sm font-extrabold tracking-tight text-[#4A2A1A] sm:hidden">
+              ARKA
+            </span>
+            {/* Full title on sm+ */}
+            <span className="hidden whitespace-nowrap font-[var(--font-bricolage)] text-base font-extrabold tracking-tight text-[#1F5C3F] sm:block xl:text-lg">
               Warung Masakan Betawi <span className="text-[#4A2A1A]">ARKA</span>
             </span>
           </div>
@@ -185,7 +193,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile/Tablet Theme + Cart + Profil Pembuat + Menu Toggle */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
           <ThemeToggle />
 
           <button
@@ -264,6 +272,21 @@ export function Navbar() {
                   </Link>
                 );
               })}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setCreatorOpen(true);
+                }}
+                className="flex items-center gap-2.5 rounded-xl border border-[#D4A83A]/60 bg-[#FFF3D8] px-3.5 py-2.5 text-left text-sm font-bold text-[#4A2A1A] transition-colors hover:bg-[#F6E9CC]"
+              >
+                <img
+                  src="/images/creator-ardi-avatar.jpg"
+                  alt="Ardi"
+                  className="h-6 w-6 rounded-full border border-[#D4A83A] object-cover object-top"
+                />
+                <span>Profil Pembuat (Ardi)</span>
+              </button>
               <a
                 href={buildGeneralOrderUrl()}
                 target="_blank"
