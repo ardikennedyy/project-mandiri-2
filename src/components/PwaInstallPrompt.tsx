@@ -16,11 +16,16 @@ export function PwaInstallPrompt() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // Register minimal Service Worker so Chrome/Android treats site as installable PWA
+    // Register Service Worker and check for updates immediately
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {
-        // Ignore SW registration failure
-      });
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then((reg) => {
+          reg.update().catch(() => {});
+        })
+        .catch(() => {
+          // Ignore SW registration failure
+        });
     }
 
     // Do not show if already installed as standalone app or previously dismissed
